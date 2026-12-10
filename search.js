@@ -261,6 +261,8 @@
 
     dialog.className = "universal-search-dialog";
 
+    dialog.setAttribute("aria-modal", "true");
+
     dialog.setAttribute(
         "aria-label",
         "Universal learning search"

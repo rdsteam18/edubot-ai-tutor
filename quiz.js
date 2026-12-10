@@ -47,6 +47,10 @@ function shuffleOptions(question) {
 
 // START QUIZ
 
+/**
+ * Initialize a 5-question shuffled topic quiz session and navigate to the Quiz view.
+ * @param {object} topic Selected curriculum topic with steps and metadata.
+ */
 function startQuiz(topic) {
     if (!topic || !hasQuiz(topic.id)) {
         showPage("quiz");
@@ -144,6 +148,7 @@ function renderQuiz() {
             </div>
 
             <div id="quiz-feedback"
+                 role="status"
                  aria-live="polite">
             </div>
 
@@ -235,6 +240,7 @@ function renderOptions(question, selected, answered) {
 
         button.className = "quiz-option";
         button.disabled = answered;
+        button.setAttribute("aria-pressed", String(answered && index === selected));
 
         let statusIcon = "";
 
@@ -275,6 +281,10 @@ function renderOptions(question, selected, answered) {
 
 // HANDLE ANSWER SELECTION
 
+/**
+ * Record an answer for the current question while preventing duplicate scoring.
+ * @param {number} selectedIndex Selected option index (0-3).
+ */
 function selectAnswer(selectedIndex) {
 
     if (quizState.finished) return;

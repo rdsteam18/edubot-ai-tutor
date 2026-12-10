@@ -39,6 +39,8 @@
     dialog.id = "pm-create-dialog";
     dialog.className = "pm-dialog";
 
+    dialog.setAttribute("aria-modal", "true");
+
     dialog.setAttribute(
         "aria-labelledby",
         "pm-dialog-title"

@@ -282,6 +282,23 @@ function renderTopics() {
 
 // OPEN LESSON
 
+function escapeSafeText(value) {
+    if (window.EduBotIntegration?.escapeHTML) {
+        return window.EduBotIntegration.escapeHTML(value);
+    }
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[ch]));
+}
+
+/**
+ * Open a curriculum topic inside the Learn view from step 1.
+ * @param {object} topic Curriculum topic record.
+ */
 function openTopic(topic) {
 
     if (!topic.steps || !topic.steps.length) return;
@@ -346,10 +363,10 @@ function renderLesson() {
         <div class="lesson-header">
 
             <span class="lesson-category">
-                ${topic.subject} · ${topic.level}
+                ${escapeSafeText(topic.subject)} · ${escapeSafeText(topic.level)}
             </span>
 
-            <h2>${topic.title}</h2>
+            <h2>${escapeSafeText(topic.title)}</h2>
 
             <p>${total} short learning steps</p>
 
@@ -383,17 +400,17 @@ function renderLesson() {
                 STEP ${index + 1} OF ${total}
             </span>
 
-            <h3>${step.title}</h3>
+            <h3>${escapeSafeText(step.title)}</h3>
 
             <p class="lesson-explanation">
-                ${step.explanation}
+                ${escapeSafeText(step.explanation)}
             </p>
 
             <div class="example-box">
 
                 <strong>💡 Practical Example</strong>
 
-                <p>${step.example}</p>
+                <p>${escapeSafeText(step.example)}</p>
 
             </div>
 
@@ -436,7 +453,7 @@ function renderLesson() {
         ?.addEventListener("click", () => {
             window.EduBotNotes?.createFromLearning({
                 title: `${topic.title} — Step ${index + 1}`,
-                subject: appState.selectedSubject,
+                subject: topic.subject || appState.subject,
                 topicId: topic.id,
                 content: `${step.title}\n\n${step.explanation}\n\nPractical Example:\n${step.example}`
             });

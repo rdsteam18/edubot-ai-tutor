@@ -1015,6 +1015,12 @@
     // PUBLIC ANSWER ENTRYPOINT
     // ======================================
 
+    /**
+     * Resolve a student question offline using deterministic math solvers and curriculum matching.
+     * Rejects unsafe characters or oversized queries without executing arbitrary code.
+     * @param {string} rawQuery Student prompt text.
+     * @returns {object} Structured response payload (math, curriculum, guidance, or fallback).
+     */
     function answer(rawQuery) {
         const query = String(rawQuery ?? "").trim();
         if (!query) {

@@ -280,6 +280,8 @@
 
     drawer.id = "edubot-mobile-drawer";
 
+    drawer.setAttribute("aria-modal", "true");
+
     drawer.setAttribute(
         "aria-label",
         "EduBot navigation menu"

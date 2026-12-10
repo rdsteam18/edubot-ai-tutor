@@ -427,7 +427,11 @@
         const url = URL.createObjectURL(doc.blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = doc.originalFileName || `${doc.title}.pdf`;
+        a.download = String(doc.originalFileName || `${doc.title}.pdf`)
+            .replace(/^.*[\\/]/, "")
+            .replace(/[<>:"/\\|?*\x00-\x1f]+/g, "_")
+            .replace(/^\.+/, "")
+            .slice(0, 140) || "document.pdf";
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -520,7 +524,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `${doc.id}-notes.txt`;
+        a.download = `${String(doc.id).replace(/[^a-z0-9_-]+/gi, "_")}-notes.txt`;
         document.body.appendChild(a);
         a.click();
         a.remove();

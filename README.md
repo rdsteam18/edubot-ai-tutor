@@ -60,7 +60,19 @@ Millions of students in Tier-2/3 cities and rural regions face unreliable intern
 
 1. Download or clone the `edubot-ai-tutor` folder.
 2. Double-click **`index.html`** (or open it directly in Chrome, Edge, or Firefox via `file://`).
-3. No build step, development server, package installation, or internet connection is required.
+3. No build step, development server, `npm install`, or internet connection is required.
+
+---
+
+## Automated Tests & Technical Documentation
+
+- Run syntax validation across all JavaScript files: `npm run test:syntax`
+- Run unit & integration test suite (`node:test`): `npm test`
+- Run headless offline Chrome end-to-end suite (`file://`): `npm run test:e2e`
+- Documentation:
+  - [Testing Guide & Executed Results](TESTING.md)
+  - [Security Architecture & Limitations](SECURITY.md)
+  - [System Architecture & Data Flow](ARCHITECTURE.md)
 
 ---
 

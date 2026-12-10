@@ -1,6 +1,13 @@
 .git
+.github
 .gitignore
+tests
+package.json
+package-lock.json
 README.md
+TESTING.md
+SECURITY.md
+ARCHITECTURE.md
 Dockerfile
 nginx.conf
 .dockerignore

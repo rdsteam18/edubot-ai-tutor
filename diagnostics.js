@@ -1191,6 +1191,8 @@
 
     dialog.className = "diagnostics-dialog";
 
+    dialog.setAttribute("aria-modal", "true");
+
     dialog.setAttribute(
         "aria-label",
         "EduBot System Diagnostics"

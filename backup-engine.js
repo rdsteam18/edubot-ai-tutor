@@ -19,8 +19,62 @@
 
     let busy = false;
 
+    const DANGEROUS_KEYS = new Set([
+        "__proto__",
+        "constructor",
+        "prototype"
+    ]);
+
+    function safeJsonReviver(key, value) {
+        if (DANGEROUS_KEYS.has(key)) {
+            throw new Error(`Unsafe JSON property "${key}" is not allowed.`);
+        }
+        return value;
+    }
+
+    function assertSafeObjectGraph(value) {
+        if (!value || typeof value !== "object") return;
+        const stack = [value];
+        const seen = new Set();
+        while (stack.length > 0) {
+            const curr = stack.pop();
+            if (!curr || typeof curr !== "object" || seen.has(curr)) continue;
+            seen.add(curr);
+            if (Array.isArray(curr)) {
+                for (let i = 0; i < curr.length; i++) {
+                    if (curr[i] && typeof curr[i] === "object") stack.push(curr[i]);
+                }
+            } else {
+                const keys = Object.keys(curr);
+                for (let i = 0; i < keys.length; i++) {
+                    assert(
+                        !DANGEROUS_KEYS.has(keys[i]),
+                        `Unsafe backup property "${keys[i]}" rejected.`
+                    );
+                    const child = curr[keys[i]];
+                    if (child && typeof child === "object") stack.push(child);
+                }
+            }
+        }
+    }
+
+    function sanitizeDocFileName(name, fallback = "document.pdf") {
+        const cleaned = String(name ?? "")
+            .replace(/^.*[\\/]/, "")
+            .replace(/[<>:"/\\|?*\x00-\x1f]+/g, "_")
+            .replace(/^\.+/, "")
+            .trim()
+            .slice(0, 140);
+        return cleaned || fallback;
+    }
+
+    /**
+     * Deep-clone plain JSON data safely via dangerous-key reviver.
+     * @param {*} value Value to clone.
+     * @returns {*} Deep copy.
+     */
     function clone(value) {
-        return JSON.parse(JSON.stringify(value));
+        return JSON.parse(JSON.stringify(value), safeJsonReviver);
     }
 
     function assert(condition, message) {
@@ -505,12 +559,19 @@
     // BACKUP VALIDATION
     // =====================================
 
+    /**
+     * Validate a parsed EduBot backup object against schema, size, ownership, and key-safety rules.
+     * @param {object} backup Candidate backup object.
+     * @returns {object} Normalized validated backup payload.
+     */
     function validateBackup(backup) {
 
         assert(
             isObject(backup),
             "Invalid backup structure."
         );
+
+        assertSafeObjectGraph(backup);
 
         assert(
             backup.format === FORMAT,
@@ -1068,9 +1129,13 @@
         let parsed;
 
         try {
-            parsed = JSON.parse(await file.text());
-        } catch {
-            throw new Error("Invalid JSON file.");
+            parsed = JSON.parse(await file.text(), safeJsonReviver);
+        } catch (error) {
+            throw new Error(
+                error?.message?.includes("Unsafe JSON")
+                    ? error.message
+                    : "Invalid JSON file."
+            );
         }
 
         return validateBackup(parsed);
@@ -1365,7 +1430,10 @@
                                         title: doc.title || "",
                                         subject: doc.subject || "General",
                                         description: doc.description || "",
-                                        originalFileName: doc.originalFileName || "",
+                                        originalFileName: sanitizeDocFileName(
+                                            doc.originalFileName,
+                                            doc.type === "pdf" ? "document.pdf" : "question.png"
+                                        ),
                                         mimeType: doc.mimeType || (restoredBlob ? restoredBlob.type : null),
                                         size: restoredBlob ? restoredBlob.size : (doc.size || 0),
                                         questionText: doc.questionText || "",

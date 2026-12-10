@@ -499,8 +499,11 @@
 
     };
 
-    // SAFE TEXT UTILITY
-
+    /**
+     * Escape HTML special characters for safe template insertion.
+     * @param {*} value Value to escape.
+     * @returns {string} Escaped string safe for HTML text or attribute interpolation.
+     */
     function escapeHTML(value) {
 
         return String(value ?? "").replace(
@@ -519,6 +522,68 @@
 
         );
 
+    }
+
+    const DANGEROUS_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+    /**
+     * Detect dangerous object keys that could trigger prototype pollution.
+     * @param {*} value Parsed JSON or plain object graph.
+     * @returns {boolean} True when any nested object has an unsafe own key.
+     */
+    function hasDangerousKeys(value) {
+        if (!value || typeof value !== "object") return false;
+        const stack = [value];
+        const seen = new Set();
+        while (stack.length > 0) {
+            const curr = stack.pop();
+            if (!curr || typeof curr !== "object" || seen.has(curr)) continue;
+            seen.add(curr);
+            if (Array.isArray(curr)) {
+                for (let i = 0; i < curr.length; i++) {
+                    if (curr[i] && typeof curr[i] === "object") stack.push(curr[i]);
+                }
+            } else {
+                const keys = Object.keys(curr);
+                for (let i = 0; i < keys.length; i++) {
+                    const key = keys[i];
+                    if (DANGEROUS_KEYS.has(key)) return true;
+                    const child = curr[key];
+                    if (child && typeof child === "object") stack.push(child);
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Safely parse JSON while rejecting prototype-pollution property keys.
+     * @param {string} raw Raw JSON string.
+     * @returns {*} Parsed value.
+     */
+    function safeJsonParse(raw) {
+        return JSON.parse(raw, (key, value) => {
+            if (DANGEROUS_KEYS.has(key)) {
+                throw new Error(`Unsafe JSON key "${key}" rejected.`);
+            }
+            return value;
+        });
+    }
+
+    /**
+     * Sanitize a filename before using it in download attributes or records.
+     * @param {string} name Raw filename.
+     * @param {string} fallback Default filename if sanitized result is empty.
+     * @returns {string} Safe filename without path separators or control bytes.
+     */
+    function sanitizeFileName(name, fallback = "edubot-file") {
+        const cleaned = String(name ?? "")
+            .replace(/^.*[\\/]/, "")
+            .replace(/[<>:"/\\|?*\x00-\x1f]+/g, "_")
+            .replace(/^\.+/, "")
+            .trim()
+            .slice(0, 140);
+        return cleaned || fallback;
     }
 
     // PUBLIC APPLICATION API
@@ -541,6 +606,12 @@
         hasUnfinishedQuiz,
 
         escapeHTML,
+
+        hasDangerousKeys,
+
+        safeJsonParse,
+
+        sanitizeFileName,
 
         emit,
 
