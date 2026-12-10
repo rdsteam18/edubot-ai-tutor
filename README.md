@@ -66,9 +66,9 @@ Millions of students in Tier-2/3 cities and rural regions face unreliable intern
 
 ## Automated Tests & Technical Documentation
 
-- Run syntax validation across all JavaScript files: `npm run test:syntax`
-- Run unit & integration test suite (`node:test`): `npm test`
-- Run headless offline Chrome end-to-end suite (`file://`): `npm run test:e2e`
+- Run syntax validation across all 44 root JavaScript files: `npm run test:syntax`
+- Run unit & integration test suite (`node:test`, 19 tests across 5 files): `npm test`
+- Run headless offline Chrome end-to-end suite (`file://`, also run in GitHub Actions CI): `npm run test:e2e`
 - Documentation:
   - [Testing Guide & Executed Results](TESTING.md)
   - [Security Architecture & Limitations](SECURITY.md)

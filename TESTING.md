@@ -11,17 +11,17 @@
 ## How to Run Tests
 
 ```bash
-# 1. Verify JavaScript syntax across every root JS file
+# 1. Verify JavaScript syntax across all 44 root JS files
 npm run test:syntax
 
-# 2. Run permanent unit & integration suites (14 automated tests across 4 files)
+# 2. Run permanent unit & integration suites (19 automated tests across 5 files)
 npm test
 
 # 3. Run offline file:// browser E2E suite (requires local Chrome/Chromium)
 npm run test:e2e
 ```
 
-CI runs `npm run test:syntax` and `npm test` automatically on every push/pull request to `main` via `.github/workflows/ci.yml`.
+CI runs `npm run test:syntax`, `npm test`, and `npm run test:e2e` (offline headless Chrome over `file://`) automatically on every push/pull request to `main` via `.github/workflows/ci.yml`.
 
 ---
 
@@ -45,7 +45,11 @@ CI runs `npm run test:syntax` and `npm test` automatically on every push/pull re
    - `focus-tools.js`: daily focused study minute totals excluding break sessions (`isBreak: true`).
    - `certificates.js`: strict 100% completion + `>= 80%` best-quiz-average threshold (`75%` blocked, `85%` issued) and duplicate certificate prevention.
    - `my-notes.js` & `backup-engine.js`: strict `type: "personal-note"` vs `type: "pdf-note"` separation inside the shared `notes` store, cross-profile isolation, additive import cleanup on `deleteProfile()`.
-5. **`tests/browser-e2e.mjs`** (Headless Chrome over offline `file://`):
+5. **`tests/personalization-search.test.js`** (`5` tests):
+   - `personalization-engine.js`: flagging quiz scores `< 80%` as weak topics ranked first for revision, clearing weak topics after a `100%` retake, and rejecting malformed quiz history records.
+   - `search-engine.js`: curriculum search accuracy, empty/oversized query handling, regex metacharacter safety (`.*`, `(((`, `[a-`, `\`, `<script>`), and result limit clamping (`<= 100`).
+   - `integration.js`: nested `__proto__` / `constructor` rejection in `safeJsonParse` and XSS attribute escaping in `escapeHTML`.
+6. **`tests/browser-e2e.mjs`** (Headless Chrome over offline `file://`):
    - Zero inline `<script>` CSP verification.
    - Keyboard-only (`Enter` on focused controls) completion of **Home → Learn (4 steps) → Quiz (5 MCQs + live `aria-live` feedback) → Progress → Reload** on a fresh profile.
    - Responsive check across all **17 active pages × 5 viewports** (`360px`, `390px`, `768px`, `1024px`, `1440px`) in Light & Dark themes (`0` overflows).
@@ -55,8 +59,8 @@ CI runs `npm run test:syntax` and `npm test` automatically on every push/pull re
 
 ## Executed Test Results
 
-- `npm run test:syntax`: **Passed** (all root `.js` files parsed with `vm.Script` cleanly).
-- `npm test`: **14 passed, 0 failed, 0 skipped** (`~670 ms`).
+- `npm run test:syntax`: **Passed** (`All 44 root JavaScript files passed syntax validation`).
+- `npm test`: **19 passed, 0 failed, 0 skipped**.
 - `npm run test:e2e`: **Passed (`BROWSER_E2E_ALL_PASSED`)** (`0` overflows, `56/56` built-in checks passed, `0` console errors, `0` external requests).
 
 ---

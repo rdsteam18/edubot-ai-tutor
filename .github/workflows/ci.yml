@@ -23,3 +23,8 @@ jobs:
 
       - name: Run automated unit & integration tests
         run: npm test
+
+      - name: Run offline browser E2E suite (headless Chrome, file://)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run test:e2e

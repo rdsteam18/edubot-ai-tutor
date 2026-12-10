@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'self' blob:; frame-src 'self' blob:; connect-src 'none'; font-src 'self'; base-uri 'self'; form-action 'self'">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#166534">
     <meta name="description" content="EduBot - Your offline personal learning companion.">
 
@@ -35,6 +36,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- APPLICATION HEADER -->
 
@@ -232,7 +234,7 @@
 
     <div class="app-workspace">
 
-        <main class="container app-main">
+        <main id="main-content" class="container app-main" tabindex="-1">
 
 
             <!-- HOME PAGE -->
