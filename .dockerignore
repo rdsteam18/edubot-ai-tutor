@@ -1,0 +1,11 @@
+.git
+.gitignore
+README.md
+Dockerfile
+nginx.conf
+.dockerignore
+*.md
+*.log
+*.zip
+.vscode
+node_modules
