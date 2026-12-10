@@ -29,19 +29,36 @@ const chromePath = resolveChromeExecutable();
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "edubot-e2e-"));
 const port = 9345 + Math.floor(Math.random() * 100);
 
+let chromeExitCode = null;
+let chromeStderr = "";
 const chrome = spawn(chromePath, [
     "--headless=new",
     "--disable-gpu",
     "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--remote-debugging-address=127.0.0.1",
     "--window-size=1440,900",
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${userDataDir}`,
     "--allow-file-access-from-files",
     targetUrl
-], { stdio: "ignore" });
+], { stdio: ["ignore", "ignore", "pipe"] });
+
+chrome.stderr?.on("data", chunk => {
+    if (chromeStderr.length < 4000) chromeStderr += String(chunk);
+});
+chrome.on("exit", code => {
+    chromeExitCode = code;
+});
 
 async function waitForPort() {
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 80; i++) {
+        if (chromeExitCode !== null) {
+            throw new Error(`Chrome exited early (${chromeExitCode}): ${chromeStderr.trim()}`);
+        }
         try {
             const res = await fetch(`http://127.0.0.1:${port}/json/list`);
             if (res.ok) {
@@ -52,7 +69,7 @@ async function waitForPort() {
         } catch {}
         await new Promise(r => setTimeout(r, 250));
     }
-    throw new Error("Chrome debug port did not open");
+    throw new Error(`Chrome debug port did not open (stderr: ${chromeStderr.trim()})`);
 }
 
 let ws;
