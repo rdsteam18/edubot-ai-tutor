@@ -1,0 +1,333 @@
+/* EDUBOT - MULTIPLE PROFILE MANAGER */
+
+.profile-manager-page {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.pm-heading {
+    text-align: center;
+    padding: 28px 12px 32px;
+}
+
+.pm-brand {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: var(--theme-accent, #15803d);
+    color: white;
+    font-size: 32px;
+}
+
+.pm-heading h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--theme-text, #17251d);
+}
+
+.pm-heading p {
+    font-size: 14px;
+    color: var(--theme-muted, #64748b);
+    line-height: 1.7;
+}
+
+.pm-count {
+    text-align: center;
+    font-size: 12px;
+    color: var(--theme-muted, #64748b);
+    margin-bottom: 22px;
+}
+
+.pm-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(170px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.pm-card {
+    min-width: 0;
+    padding: 20px 14px;
+    border: 2px solid var(--theme-border, #dce7df);
+    border-radius: 18px;
+    background: var(--theme-surface, white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.pm-card.active {
+    border-color: var(--theme-accent, #15803d);
+    background: var(--theme-accent-soft, #dcfce7);
+}
+
+.pm-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 22px;
+    background: var(--theme-surface-alt, #f4f7f5);
+    display: grid;
+    place-items: center;
+    font-size: 52px;
+}
+
+.pm-card h3 {
+    font-size: 16px;
+    color: var(--theme-text, #17251d);
+    overflow-wrap: anywhere;
+}
+
+.pm-card p {
+    font-size: 12px;
+    color: var(--theme-muted, #64748b);
+    overflow-wrap: anywhere;
+}
+
+.pm-card-info {
+    min-height: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pm-active-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--theme-accent-text, #166534);
+}
+
+.pm-select {
+    width: 100%;
+    min-height: 40px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--theme-accent, #15803d);
+    color: var(--theme-on-accent, white);
+    font-weight: 600;
+    font-size: 12px;
+    margin-top: auto;
+}
+
+.pm-edit {
+    width: 100%;
+    min-height: 38px;
+    border: 1px solid var(--theme-border, #dce7df);
+    border-radius: 9px;
+    background: var(--theme-surface, white);
+    color: var(--theme-text, #17251d);
+    font-size: 12px;
+}
+
+.pm-add-card {
+    min-height: 280px;
+    justify-content: center;
+    border-style: dashed;
+    cursor: pointer;
+    color: var(--theme-text, #17251d);
+}
+
+.pm-add-card:hover {
+    border-color: var(--theme-accent, #15803d);
+}
+
+.pm-add-icon {
+    display: grid;
+    place-items: center;
+    width: 85px;
+    height: 85px;
+    border-radius: 22px;
+    background: var(--theme-surface-alt, #f4f7f5);
+    color: var(--theme-accent-text, #166534);
+    font-size: 45px;
+}
+
+.pm-warning {
+    padding: 15px 18px;
+    margin-bottom: 22px;
+    border: 1px solid #d97706;
+    border-radius: 12px;
+    background: var(--theme-warning-bg, #fffbeb);
+    color: var(--theme-warning-text, #92400e);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pm-privacy {
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--theme-border, #dce7df);
+    background: var(--theme-surface, white);
+    color: var(--theme-muted, #64748b);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.pm-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(540px, calc(100% - 24px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    border: 1px solid var(--theme-border, #dce7df);
+    border-radius: 20px;
+    padding: 25px;
+    background: var(--theme-surface, white);
+    color: var(--theme-text, #17251d);
+}
+
+.pm-dialog::backdrop {
+    background: rgba(0, 0, 0, .65);
+}
+
+.pm-dialog h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.pm-dialog-description {
+    color: var(--theme-muted, #64748b);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.pm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.pm-field label,
+.pm-field-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pm-field input,
+.pm-field select {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--theme-border, #dce7df);
+    background: var(--theme-surface-alt, #f4f7f5);
+    color: var(--theme-text, #17251d);
+    font: inherit;
+    font-size: 14px;
+}
+
+.pm-avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 7px;
+    margin: 10px 0 20px;
+}
+
+.pm-avatar-choice {
+    display: grid;
+    place-items: center;
+    min-height: 45px;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: var(--theme-surface-alt, #f4f7f5);
+    font-size: 25px;
+}
+
+.pm-avatar-choice.selected {
+    border-color: var(--theme-accent, #15803d);
+    background: var(--theme-accent-soft, #dcfce7);
+}
+
+.pm-dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.pm-dialog-actions button {
+    flex: 1;
+    min-height: 44px;
+}
+
+.pm-error {
+    color: var(--theme-error-text, #b91c1c);
+    background: var(--theme-error-bg, #fef2f2);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pm-loading {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--theme-muted, #64748b);
+}
+
+.pm-header-switch {
+    cursor: pointer;
+}
+
+.pm-switch-shortcut {
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid var(--theme-border, #dce7df);
+    border-radius: 9px;
+    background: var(--theme-surface, white);
+    color: var(--theme-text, #17251d);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+
+    .pm-heading {
+        padding: 20px 5px 24px;
+    }
+
+    .pm-heading h2 {
+        font-size: 24px;
+    }
+
+    .pm-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .pm-card {
+        padding: 15px 10px;
+    }
+
+    .pm-avatar {
+        width: 76px;
+        height: 76px;
+        font-size: 40px;
+    }
+
+    .pm-card h3 {
+        font-size: 14px;
+    }
+
+    .pm-avatar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pm-dialog {
+        padding: 18px;
+    }
+
+    .pm-add-card {
+        min-height: 230px;
+    }
+
+}

@@ -1,0 +1,618 @@
+/* ==========================================
+   EDUBOT 2.0 - STEP 6: PRODUCTIVITY SYSTEM
+   Study Planner · Focus Tools · My Notes · Certificates
+   ========================================== */
+
+.prod-form-card,
+.mn-editor-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.prod-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.prod-form-card input,
+.prod-form-card select,
+.mn-editor-card input,
+.mn-editor-card select,
+.mn-editor-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 40px;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 13px;
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+}
+
+.mn-editor-card textarea {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   STUDY PLANNER & CALENDAR
+   ========================================== */
+
+.sp-day-track {
+    margin-bottom: 18px;
+}
+
+.sp-calendar-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--theme-shadow);
+}
+
+.sp-cal-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.sp-cal-head h3 {
+    margin: 0;
+    color: var(--theme-text);
+}
+
+.sp-cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--theme-muted);
+    margin-bottom: 6px;
+}
+
+.sp-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.sp-cal-empty {
+    min-height: 54px;
+}
+
+.sp-cal-day {
+    min-height: 58px;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.sp-cal-day.is-today {
+    border-color: var(--theme-accent);
+    background: var(--theme-accent-soft);
+}
+
+.sp-cal-day.is-selected {
+    outline: 2px solid var(--theme-accent);
+}
+
+.sp-cal-num {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sp-cal-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--theme-accent);
+    color: #ffffff;
+}
+
+.sp-rec-section {
+    margin-bottom: 18px;
+}
+
+.sp-rec-section h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.sp-rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.sp-rec-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sp-rec-card strong {
+    display: block;
+    margin: 6px 0 3px;
+    font-size: 14px;
+}
+
+.sp-rec-card small {
+    color: var(--theme-muted);
+    font-size: 12px;
+}
+
+.sp-filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(110px, 1fr));
+    gap: 8px;
+}
+
+.sp-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sp-task-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.sp-task-card.is-done {
+    opacity: .75;
+}
+
+.sp-task-card.is-done h4 {
+    text-decoration: line-through;
+}
+
+.sp-task-card.is-overdue {
+    border-left: 4px solid var(--theme-error-border);
+}
+
+.sp-task-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-check-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 2px solid var(--theme-border);
+    background: var(--theme-surface-alt);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sp-check-btn.checked {
+    background: var(--theme-accent);
+    border-color: var(--theme-accent);
+}
+
+.sp-task-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sp-task-body h4 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--theme-text);
+}
+
+.sp-task-body p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--theme-muted);
+}
+
+.sp-task-body small {
+    font-size: 11px;
+    color: var(--theme-muted);
+}
+
+.sp-task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.sp-pri-high {
+    background: var(--theme-error-bg);
+    color: var(--theme-error-text);
+}
+
+.sp-pri-medium {
+    background: var(--theme-warning-bg);
+    color: var(--theme-warning-text);
+}
+
+.sp-pri-low {
+    background: var(--theme-surface-alt);
+    color: var(--theme-muted);
+}
+
+.sp-overdue-badge {
+    background: var(--theme-error-bg);
+    color: var(--theme-error-text);
+}
+
+/* ==========================================
+   FOCUS TOOLS & 7-DAY CHART
+   ========================================== */
+
+.ft-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.ft-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: start;
+}
+
+.ft-timer-card,
+.ft-analytics-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ft-timer-card {
+    align-items: center;
+    text-align: center;
+}
+
+.ft-clock-display {
+    font-size: clamp(40px, 6vw, 62px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--theme-accent-text);
+    font-variant-numeric: tabular-nums;
+    padding: 8px 0;
+}
+
+.ft-restored-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--theme-accent-text);
+    background: var(--theme-accent-soft);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.ft-timer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ft-session-setup,
+.ft-custom-durations {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    text-align: left;
+}
+
+.ft-session-setup select,
+.ft-custom-durations input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 40px;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 13px;
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+}
+
+.ft-break-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ft-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ft-chart-panel h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--theme-muted);
+}
+
+.ft-bar-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    align-items: end;
+    height: 150px;
+    padding: 10px 8px 0;
+    border-radius: 12px;
+    background: var(--theme-surface-alt);
+    border: 1px solid var(--theme-border);
+}
+
+.ft-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 4px;
+}
+
+.ft-bar-val {
+    font-size: 10px;
+    color: var(--theme-muted);
+}
+
+.ft-bar-track {
+    width: 100%;
+    max-width: 28px;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
+.ft-bar-fill {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    background: var(--theme-accent);
+}
+
+.ft-bar-fill.is-zero {
+    background: var(--theme-border);
+}
+
+.ft-bar-day {
+    font-size: 11px;
+    font-weight: 600;
+    padding-bottom: 6px;
+}
+
+.ft-summary-banner {
+    background: var(--theme-success-bg);
+    color: var(--theme-success-text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ==========================================
+   MY NOTES
+   ========================================== */
+
+.mn-save-status {
+    font-size: 12px;
+    color: var(--theme-muted);
+    font-weight: 600;
+}
+
+.mn-save-status.is-error {
+    color: var(--theme-error-text);
+}
+
+.mn-pin-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mn-pin-check input {
+    width: auto;
+    min-height: 0;
+}
+
+.mn-card-pinned {
+    border-color: var(--theme-accent);
+}
+
+.mn-tags-line {
+    font-size: 11px;
+    color: var(--theme-accent-text);
+}
+
+/* ==========================================
+   PRINTABLE CERTIFICATES
+   ========================================== */
+
+.cert-sheet {
+    background: #ffffff;
+    color: #17251d;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--theme-shadow);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.cert-sheet-border {
+    border: 6px double #15803d;
+    border-radius: 8px;
+    padding: clamp(24px, 5vw, 52px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.cert-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #166534;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.cert-eyebrow {
+    margin: 4px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #64748b;
+}
+
+.cert-presented {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+.cert-student-name {
+    margin: 4px 0;
+    font-size: clamp(26px, 4vw, 40px);
+    color: #14532d;
+    border-bottom: 2px solid #86efac;
+    padding: 0 18px 6px;
+}
+
+.cert-summary {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #334155;
+}
+
+.cert-course-title {
+    margin: 4px 0;
+    font-size: clamp(20px, 3vw, 28px);
+    color: #17251d;
+}
+
+.cert-score-line {
+    margin: 0;
+    font-size: 14px;
+    color: #15803d;
+}
+
+.cert-footer-row {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid #dce7df;
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.cert-footer-row small {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.cert-disclaimer {
+    margin: 12px 0 0;
+    font-size: 11px;
+    color: #64748b;
+    max-width: 640px;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .ft-workspace-grid,
+    .sp-filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-cal-day {
+        min-height: 46px;
+    }
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+
+    .cert-sheet {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        break-inside: avoid;
+    }
+
+    .mn-editor-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}

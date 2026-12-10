@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#166534">
+    <meta name="description" content="EduBot - Your offline personal learning companion.">
+
+    <title>EduBot - Learn Without Limits</title>
+
+    <script src="error-monitor.js"></script>
+    <script src="theme-init.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quiz.css">
+    <link rel="stylesheet" href="progress.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="diagnostics.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="profile-manager.css">
+    <link rel="stylesheet" href="profile-progress.css">
+    <link rel="stylesheet" href="student-workspace.css">
+    <link rel="stylesheet" href="data-manager.css">
+    <link rel="stylesheet" href="database-integrity.css">
+    <link rel="stylesheet" href="smart-learning.css">
+    <link rel="stylesheet" href="document-tools.css">
+    <link rel="stylesheet" href="compete-grow.css">
+    <link rel="stylesheet" href="productivity.css">
+    <script src="session-guard.js"></script>
+</head>
+
+<body>
+
+    <!-- APPLICATION HEADER -->
+
+    <header class="app-header">
+
+        <div class="app-header-left">
+
+            <button id="sidebar-toggle" class="icon-button menu-toggle" aria-label="Open navigation"
+                aria-controls="app-sidebar" aria-expanded="false">
+                ☰
+            </button>
+
+            <a href="#home" id="brand-home" class="app-brand">
+
+                <div class="app-logo">🎓</div>
+
+                <div>
+                    <h1>EduBot<span>.</span></h1>
+                    <p>Learn without limits</p>
+                </div>
+
+            </a>
+
+        </div>
+
+        <div class="app-header-right">
+
+            <div class="offline-status">
+                <span class="status-dot"></span>
+                <span>Offline Ready</span>
+            </div>
+
+            <div class="profile-avatar" aria-label="Guest student">
+                S
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+
+    <div id="sidebar-overlay" class="sidebar-overlay" hidden>
+    </div>
+
+
+    <!-- APPLICATION SIDEBAR -->
+
+    <aside id="app-sidebar" class="app-sidebar">
+
+        <div class="sidebar-content">
+
+            <div class="workspace-label">
+                WORKSPACE
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+
+                <button class="nav-btn sidebar-link active" data-page="home" aria-current="page">
+                    <span class="sidebar-icon">⌂</span>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="learn">
+                    <span class="sidebar-icon">📖</span>
+                    <span>Learn</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="quiz">
+                    <span class="sidebar-icon">📝</span>
+                    <span>Quiz</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="progress">
+                    <span class="sidebar-icon">📊</span>
+                    <span>Progress</span>
+                </button>
+
+            </nav>
+
+
+            <div class="workspace-label">
+                SMART LEARNING
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Smart learning navigation">
+
+                <button class="nav-btn sidebar-link" data-page="tutor">
+                    <span class="sidebar-icon">🤖</span>
+                    <span>Smart Tutor</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="library">
+                    <span class="sidebar-icon">📚</span>
+                    <span>Study Library</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="flashcards">
+                    <span class="sidebar-icon">🗂️</span>
+                    <span>Flashcards</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="pdf-studio">
+                    <span class="sidebar-icon">📄</span>
+                    <span>PDF Studio</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="photo-solver">
+                    <span class="sidebar-icon">📷</span>
+                    <span>Photo Solver</span>
+                </button>
+
+            </nav>
+
+
+            <div class="workspace-label">
+                COMPETE &amp; GROW
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Compete and grow navigation">
+
+                <button class="nav-btn sidebar-link" data-page="quiz-arena">
+                    <span class="sidebar-icon">⚔️</span>
+                    <span>Quiz Arena</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="leaderboard">
+                    <span class="sidebar-icon">🏆</span>
+                    <span>Leaderboard</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="achievements">
+                    <span class="sidebar-icon">🎖️</span>
+                    <span>Achievements</span>
+                </button>
+
+            </nav>
+
+            <div class="workspace-label">
+                PRODUCTIVITY
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Productivity tools">
+
+                <button class="nav-btn sidebar-link" data-page="planner">
+                    <span class="sidebar-icon">📅</span>
+                    <span>Study Planner</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="focus">
+                    <span class="sidebar-icon">⏱️</span>
+                    <span>Focus Tools</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="my-notes">
+                    <span class="sidebar-icon">📝</span>
+                    <span>My Notes</span>
+                </button>
+
+                <button class="nav-btn sidebar-link" data-page="certificates">
+                    <span class="sidebar-icon">🎓</span>
+                    <span>Certificates</span>
+                </button>
+
+            </nav>
+
+
+            <div class="workspace-label">
+                PREFERENCES
+            </div>
+
+            <div class="sidebar-nav">
+
+                <button class="sidebar-link future-link" data-feature="Settings">
+                    <span class="sidebar-icon">⚙️</span>
+                    <span>Settings</span>
+                    <small>Soon</small>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <strong>EduBot 2.0</strong>
+            <p>Education for everyone.</p>
+            <span>Offline-first platform</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+
+    <div class="app-workspace">
+
+        <main class="container app-main">
+
+
+            <!-- HOME PAGE -->
+
+            <section id="home-page" class="page">
+
+                <div class="page-heading">
+
+                    <div>
+                        <p class="page-eyebrow">
+                            YOUR LEARNING WORKSPACE
+                        </p>
+                        <h2>Dashboard</h2>
+                        <p>
+                            Build your knowledge, one lesson at a time.
+                        </p>
+                    </div>
+
+                    <div id="dashboard-date" class="dashboard-date">
+                    </div>
+
+                </div>
+
+
+                <div class="hero">
+
+                    <span class="hero-label">
+                        EDUCATION WITHOUT BARRIERS
+                    </span>
+
+                    <h2>Padho. Samjho.<br>Aage Badho.</h2>
+
+                    <p>
+                        Explore subjects, master new concepts,
+                        test your knowledge and track your progress.
+                        Anytime, anywhere.
+                    </p>
+
+                    <div class="hero-stats">
+                        <span id="subject-count">9 Subjects</span>
+                        <span id="topic-count">36 Topics</span>
+                        <span>✓ Free Learning</span>
+                    </div>
+
+                    <button id="explore-subjects" class="hero-action">
+                        Start Learning →
+                    </button>
+
+                </div>
+
+
+                <!-- LIVE DASHBOARD STATS -->
+
+                <div class="overview-grid">
+
+                    <article class="overview-card">
+                        <div class="overview-icon">📚</div>
+                        <div>
+                            <span>Available Subjects</span>
+                            <strong id="overview-subjects">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon">📖</div>
+                        <div>
+                            <span>Total Lessons</span>
+                            <strong id="overview-lessons">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon">📝</div>
+                        <div>
+                            <span>Quiz Questions</span>
+                            <strong id="overview-questions">0</strong>
+                        </div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon">🎯</div>
+                        <div>
+                            <span>Completed Lessons</span>
+                            <strong id="overview-completed">0</strong>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- SUBJECT SELECTION -->
+
+                <div class="section" id="subject-section">
+
+                    <div class="section-heading">
+
+                        <span class="step-number">01</span>
+
+                        <div>
+                            <h2>Explore Subjects</h2>
+                            <p>Choose what you want to learn.</p>
+                        </div>
+
+                    </div>
+
+                    <div id="subject-grid" class="subject-grid">
+                    </div>
+
+                </div>
+
+
+                <!-- DIFFICULTY SELECTION -->
+
+                <div class="section">
+
+                    <div class="section-heading">
+
+                        <span class="step-number">02</span>
+
+                        <div>
+                            <h2>Choose Your Level</h2>
+                            <p>Learn at your own pace.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="level-grid">
+
+                        <button class="level-card selected" data-level="Beginner" aria-pressed="true">
+                            <span>🌱</span>
+                            <strong>Beginner</strong>
+                            <small>Start with the basics</small>
+                        </button>
+
+                        <button class="level-card" data-level="Intermediate" aria-pressed="false">
+                            <span>🚀</span>
+                            <strong>Intermediate</strong>
+                            <small>Build deeper knowledge</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOPIC SELECTION -->
+
+                <div class="section">
+
+                    <div class="section-heading">
+
+                        <span class="step-number">03</span>
+
+                        <div>
+                            <h2>Available Topics</h2>
+                            <p id="topic-description">
+                                Select a subject and level.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="topics-list" class="topics-list" aria-live="polite">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEARN PAGE -->
+
+            <section id="learn-page" class="page" hidden>
+
+                <button id="back-home" class="back-button">
+                    ← Back to Dashboard
+                </button>
+
+                <div id="lesson-content"></div>
+
+            </section>
+
+
+            <!-- QUIZ PAGE -->
+
+            <section id="quiz-page" class="page" hidden>
+
+                <div id="quiz-content"></div>
+
+            </section>
+
+
+            <!-- PROGRESS PAGE -->
+
+            <section id="progress-page" class="page" hidden>
+
+                <div id="progress-content"></div>
+
+            </section>
+
+            <!-- SMART TUTOR PAGE -->
+
+            <section id="tutor-page" class="page" hidden></section>
+
+            <!-- STUDY LIBRARY PAGE -->
+
+            <section id="library-page" class="page" hidden></section>
+
+            <!-- FLASHCARDS PAGE -->
+
+            <section id="flashcards-page" class="page" hidden></section>
+
+            <!-- PDF STUDIO PAGE -->
+
+            <section id="pdf-studio-page" class="page" hidden></section>
+
+            <!-- PHOTO SOLVER PAGE -->
+
+            <section id="photo-solver-page" class="page" hidden></section>
+
+            <!-- QUIZ ARENA PAGE -->
+
+            <section id="quiz-arena-page" class="page" hidden></section>
+
+            <!-- LEADERBOARD PAGE -->
+
+            <section id="leaderboard-page" class="page" hidden></section>
+
+            <!-- ACHIEVEMENTS PAGE -->
+
+            <section id="achievements-page" class="page" hidden></section>
+
+            <!-- PRODUCTIVITY -->
+            <section id="planner-page" class="page" hidden></section>
+            <section id="focus-page" class="page" hidden></section>
+            <section id="my-notes-page" class="page" hidden></section>
+            <section id="certificates-page" class="page" hidden></section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="app-footer">
+
+            <div>
+                <strong>EduBot 2.0</strong>
+                <p>Learn. Practice. Improve.</p>
+            </div>
+
+            <span>Prompt Wars × 7Blocks 2026</span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+
+    <nav class="mobile-navigation" aria-label="Mobile navigation">
+
+        <button class="nav-btn mobile-nav-btn active" data-page="home" aria-current="page">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-btn mobile-nav-btn" data-page="learn">
+            <span>📖</span>
+            <small>Learn</small>
+        </button>
+
+        <button class="nav-btn mobile-nav-btn" data-page="quiz">
+            <span>📝</span>
+            <small>Quiz</small>
+        </button>
+
+        <button class="nav-btn mobile-nav-btn" data-page="progress">
+            <span>📊</span>
+            <small>Progress</small>
+        </button>
+
+        <button id="mobile-more" class="mobile-nav-btn" aria-controls="app-sidebar" aria-expanded="false">
+            <span>☰</span>
+            <small>More</small>
+        </button>
+
+    </nav>
+
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden>
+    </div>
+
+
+    <!-- Curriculum -->
+
+    <script src="data.js"></script>
+    <script src="quiz-data.js"></script>
+
+    <!-- Controlled Application Startup -->
+
+    <script>
+        (function () {
+            "use strict";
+
+            const coreServices = [
+
+                "db-schema.js",
+                "db-engine.js",
+                "profile-service.js",
+                "profile-progress.js",
+                "profile-progress-bootstrap.js"
+
+            ];
+
+            const scripts = [
+
+                "quiz.js",
+                "app.js",
+                "progress.js",
+                "layout.js",
+                "dashboard.js",
+                "settings.js",
+                "search-engine.js",
+                "search.js",
+                "mobile.js",
+                "integration.js",
+                "diagnostics.js",
+                "db-test.js",
+                "profile.js",
+                "profile-manager.js",
+
+                // Personalized Student Workspace
+
+                "personalization-engine.js",
+                "student-workspace.js",
+
+                // Step 3: Smart Learning System
+
+                "smart-tutor-engine.js",
+                "smart-tutor.js",
+                "study-library.js",
+                "flashcards.js",
+
+                // Step 4: PDF Studio & Photo Solver
+
+                "pdf-studio.js",
+                "photo-solver.js",
+
+            // Step 5: Compete & Grow System
+
+            "gamification-engine.js",
+            "quiz-arena.js",
+            "leaderboard.js",
+            "achievements.js",
+
+                // Final Productivity System
+                "study-planner.js",
+                "focus-tools.js",
+                "my-notes.js",
+                "certificates.js",
+
+                // Backup, Restore & Data Management
+
+                "backup-engine.js",
+                "data-manager.js",
+
+                // Final Database Integrity Testing
+
+                "database-integrity.js"
+
+            ];
+
+            function loadScript(source) {
+
+                return new Promise((resolve, reject) => {
+
+                    const script = document.createElement(
+                        "script"
+                    );
+
+                    script.src = source;
+                    script.async = false;
+
+                    script.onload = resolve;
+
+                    script.onerror = () => reject(
+                        new Error(
+                            "Unable to load " + source
+                        )
+                    );
+
+                    document.body.appendChild(script);
+
+                });
+
+            }
+
+            EduBotSession.start(async function () {
+
+                try {
+
+                    for (const source of coreServices) {
+
+                        await loadScript(source);
+
+                    }
+
+                    await EduBotProgressBridge.boot();
+
+                    for (const source of scripts) {
+
+                        await loadScript(source);
+
+                    }
+
+                    console.log(
+                        "EduBot profile-aware application ready."
+                    );
+
+                } catch (error) {
+
+                    console.error(
+                        "EduBot startup failed:",
+                        error
+                    );
+
+                    const overlay = document.getElementById(
+                        "profile-progress-overlay"
+                    );
+
+                    if (overlay) {
+
+                        overlay.hidden = false;
+
+                        document.getElementById(
+                            "pp-loading-message"
+                        ).textContent = error.message;
+
+                        document.getElementById(
+                            "pp-retry"
+                        ).hidden = false;
+
+                    } else {
+
+                        alert(
+                            "EduBot could not start. " +
+                            error.message
+                        );
+
+                    }
+
+                }
+
+            }).catch(error => {
+
+                console.error(
+                    "EduBot startup failed:",
+                    error
+                );
+
+                alert(
+                    "EduBot could not start. " +
+                    error.message
+                );
+
+            });
+
+        })();
+    </script>
+
+</body>
+
+</html>

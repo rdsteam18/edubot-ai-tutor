@@ -1,0 +1,250 @@
+/* DASHBOARD STATISTICS */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.dashboard-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.stat-icon {
+    font-size: 28px;
+}
+
+.dashboard-stat strong {
+    color: var(--dark-green);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.dashboard-stat small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* OVERALL PROGRESS */
+
+.overall-progress-text {
+    text-align: right;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* SUBJECT PROGRESS */
+
+.subject-progress-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.subject-progress-item:first-child {
+    padding-top: 4px;
+}
+
+.subject-progress-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.subject-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.subject-progress-heading strong {
+    font-size: 15px;
+}
+
+.subject-progress-heading span {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.subject-progress-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.subject-progress-details small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* PERSONALIZED RECOMMENDATIONS */
+
+.recommendation-section {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.recommendation-section h2 {
+    margin-top: 8px;
+    color: var(--dark-green);
+}
+
+.recommendation-section h3 {
+    font-size: 20px;
+    margin: 18px 0 8px;
+}
+
+.recommendation-section p {
+    color: #475569;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* QUIZ HISTORY */
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item strong {
+    display: block;
+    font-size: 15px;
+}
+
+.history-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.history-score {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.score-good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.score-average {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.score-low {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* EMPTY DASHBOARD STATES */
+
+.dashboard-empty {
+    padding: 28px 16px;
+    text-align: center;
+    background: #f8faf9;
+    border-radius: 12px;
+}
+
+.dashboard-empty span {
+    font-size: 32px;
+}
+
+.dashboard-empty p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* DATA SETTINGS */
+
+.storage-status {
+    color: var(--dark-green);
+    background: var(--light-green);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.storage-error {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.btn-danger {
+    border: 1px solid #dc2626;
+    color: #dc2626;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .dashboard-stat {
+        padding: 16px;
+    }
+
+    .dashboard-stat strong {
+        font-size: 26px;
+    }
+
+    .dashboard-stat small {
+        font-size: 12px;
+    }
+
+    .recommendation-section .btn-primary {
+        width: 100%;
+    }
+
+    .history-item strong {
+        font-size: 14px;
+    }
+
+    .history-score {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    .btn-danger {
+        width: 100%;
+    }
+}

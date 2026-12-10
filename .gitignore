@@ -1,0 +1,22 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs, temporary files, and caches
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+.cache/
+
+# Dependencies (none required by EduBot)
+node_modules/
+
+# Personal student backups and archives
+*backup*.json
+edubot-*.json
+*.zip

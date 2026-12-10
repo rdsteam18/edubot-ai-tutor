@@ -1,0 +1,621 @@
+/* ==========================================
+   EDUBOT 2.0 - STEP 5: COMPETE & GROW
+   Quiz Arena · Leaderboard · Achievements
+   ========================================== */
+
+.qa-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.qa-mode-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qa-mode-card h3 {
+    margin: 2px 0 0;
+    font-size: 16px;
+    color: var(--theme-text);
+}
+
+.qa-mode-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--theme-muted);
+    line-height: 1.5;
+    flex: 1;
+}
+
+.qa-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.qa-subject-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+}
+
+.qa-muted-note {
+    font-size: 12px;
+    color: var(--theme-muted);
+    font-style: italic;
+}
+
+.qa-history-section {
+    margin-top: 8px;
+}
+
+/* ==========================================
+   ACTIVE COMPETITION INTERFACE
+   ========================================== */
+
+.qa-active-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.qa-active-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.qa-active-title {
+    text-align: center;
+}
+
+.qa-active-title strong {
+    display: block;
+    font-size: 15px;
+    color: var(--theme-text);
+}
+
+.qa-active-title span {
+    font-size: 12px;
+    color: var(--theme-muted);
+}
+
+.qa-timer-value {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
+    font-weight: 700;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.qa-timer-value.is-urgent {
+    background: var(--theme-error-bg);
+    color: var(--theme-error-text);
+}
+
+.qa-urgent-banner {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--theme-warning-bg);
+    color: var(--theme-warning-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.qa-question-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 18px;
+    padding: clamp(18px, 3vw, 28px);
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.qa-question-text {
+    margin: 0;
+    font-size: clamp(18px, 2.4vw, 22px);
+    color: var(--theme-text);
+    line-height: 1.45;
+}
+
+.qa-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qa-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    text-align: left;
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.qa-option-btn:hover {
+    border-color: var(--theme-accent);
+}
+
+.qa-option-btn.selected {
+    background: var(--theme-accent-soft);
+    border-color: var(--theme-accent);
+    color: var(--theme-accent-text);
+    font-weight: 700;
+}
+
+.qa-opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.qa-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.qa-qgrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    padding: 10px;
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 14px;
+}
+
+.qa-qnum {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.qa-qnum.is-current {
+    border-color: var(--theme-accent);
+    outline: 2px solid var(--theme-accent);
+}
+
+.qa-qnum.is-answered {
+    background: var(--theme-accent);
+    border-color: var(--theme-accent);
+    color: #ffffff;
+}
+
+.qa-qnum.is-skipped {
+    background: var(--theme-warning-bg);
+    color: var(--theme-warning-text);
+}
+
+.qa-submit-row {
+    display: flex;
+    justify-content: center;
+}
+
+/* HANDOVER & DUEL RESULTS */
+
+.qa-handover-card {
+    max-width: 520px;
+    margin: 24px auto;
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.qa-duel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.qa-duel-card {
+    background: var(--theme-surface-alt);
+    border: 1px solid var(--theme-border);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.qa-duel-card.is-winner {
+    background: var(--theme-success-bg);
+    border-color: var(--theme-success-border);
+    color: var(--theme-success-text);
+}
+
+.qa-duel-card h3 {
+    margin: 0 0 6px;
+}
+
+.qa-duel-card p {
+    margin: 6px 0 4px;
+    font-size: 13px;
+}
+
+.qa-breakdown-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--theme-muted);
+    justify-content: center;
+}
+
+.qa-unlocked-box {
+    background: var(--theme-success-bg);
+    color: var(--theme-success-text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.qa-subj-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.qa-answer-review {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qa-review-card {
+    background: var(--theme-surface-alt);
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.qa-review-card.is-wrong {
+    border-left: 4px solid var(--theme-error-border);
+}
+
+.qa-review-card.is-correct {
+    border-left: 4px solid var(--theme-success-border);
+}
+
+.qa-review-card p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.qa-review-exp {
+    color: var(--theme-muted);
+}
+
+/* ==========================================
+   TABLES (ARENA HISTORY, LEADERBOARD, XP)
+   ========================================== */
+
+.cg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--theme-surface);
+}
+
+.cg-table th,
+.cg-table td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--theme-border);
+    color: var(--theme-text);
+}
+
+.cg-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--theme-muted);
+    background: var(--theme-surface-alt);
+}
+
+.cg-table tr.is-current-student {
+    background: var(--theme-accent-soft);
+}
+
+/* ==========================================
+   LEADERBOARD
+   ========================================== */
+
+.lb-rank-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
+    margin-bottom: 16px;
+}
+
+.lb-filters-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.lb-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lb-podium-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.lb-podium-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.lb-podium-card.is-current-student {
+    border-color: var(--theme-accent);
+    background: var(--theme-accent-soft);
+}
+
+.lb-rank-medal {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--theme-accent-text);
+}
+
+.lb-podium-avatar {
+    font-size: 34px;
+}
+
+.lb-podium-card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.lb-podium-card small {
+    font-size: 12px;
+    color: var(--theme-muted);
+}
+
+.lb-podium-card strong {
+    font-size: 18px;
+    color: var(--theme-accent-text);
+}
+
+.lb-table-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    box-shadow: var(--theme-shadow);
+    margin-bottom: 20px;
+}
+
+.lb-unranked-section {
+    margin-top: 18px;
+}
+
+.lb-unranked-section h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+/* ==========================================
+   ACHIEVEMENTS PAGE
+   ========================================== */
+
+.ach-hero-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--theme-shadow);
+}
+
+.ach-student-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ach-level-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.ach-level-meta strong {
+    display: block;
+    font-size: 17px;
+    color: var(--theme-text);
+}
+
+.ach-level-meta p {
+    margin: 4px 0 8px;
+    font-size: 13px;
+    color: var(--theme-muted);
+}
+
+.ach-recent-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.ach-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.ach-badge-card {
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-radius: 15px;
+    padding: 16px;
+    box-shadow: var(--theme-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ach-badge-card.is-unlocked {
+    border-color: var(--theme-success-border);
+}
+
+.ach-badge-card.is-locked {
+    opacity: .85;
+}
+
+.ach-badge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.ach-badge-icon {
+    font-size: 28px;
+}
+
+.ach-badge-card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--theme-text);
+}
+
+.ach-badge-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--theme-muted);
+    flex: 1;
+}
+
+.ach-badge-cond {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--theme-accent-text);
+}
+
+.ach-badge-prog {
+    font-size: 11px;
+    color: var(--theme-muted);
+    text-align: right;
+}
+
+.ach-history-section h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+/* ==========================================
+   DASHBOARD COMPETE & GROW PANEL
+   ========================================== */
+
+.sw-compete-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.sw-compete-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 900px) {
+    .sw-compete-grid,
+    .sw-compete-actions,
+    .qa-duel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .sw-compete-grid,
+    .sw-compete-actions,
+    .qa-duel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ach-student-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

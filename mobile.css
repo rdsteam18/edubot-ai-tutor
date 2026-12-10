@@ -1,0 +1,866 @@
+/* ==========================================
+   EDUBOT 2.0
+   ADVANCED RESPONSIVE & MOBILE EXPERIENCE
+   ========================================== */
+
+:root {
+    --mobile-nav-height: 68px;
+    --mobile-touch-size: 44px;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* ==========================================
+   GLOBAL RESPONSIVE FOUNDATION
+   ========================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-main,
+.page,
+.container,
+.app-content,
+.app-workspace {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.app-main img,
+.app-main video,
+.app-main canvas,
+.app-main svg {
+    max-width: 100%;
+}
+
+.app-main img,
+.app-main video {
+    height: auto;
+}
+
+.app-main h1,
+.app-main h2,
+.app-main h3,
+.app-main p,
+.app-main strong {
+    overflow-wrap: anywhere;
+}
+
+.app-main pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.app-main code {
+    overflow-wrap: anywhere;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--theme-accent-bright);
+    outline-offset: 3px;
+}
+
+.mobile-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 10px;
+}
+
+.mobile-table-scroll table {
+    min-width: 480px;
+}
+
+
+/* ==========================================
+   MOBILE NAVIGATION
+   ========================================== */
+
+.edubot-mobile-nav {
+    display: none;
+}
+
+.edubot-mobile-nav button {
+    min-width: 0;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--theme-muted);
+    padding: 5px 2px;
+    cursor: pointer;
+}
+
+.edubot-mobile-nav button.active {
+    color: var(--theme-accent-text);
+    background: var(--theme-accent-soft);
+}
+
+.mobile-nav-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.mobile-nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+
+/* ==========================================
+   MOBILE MENU TRIGGER
+   ========================================== */
+
+.edubot-mobile-menu {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    background: var(--theme-surface);
+    color: var(--theme-text);
+}
+
+.edubot-mobile-menu svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* ==========================================
+   MOBILE DRAWER
+   ========================================== */
+
+.edubot-mobile-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    width: min(340px, 88vw);
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100%;
+    padding: 0;
+    border: none;
+    border-right: 1px solid var(--theme-border);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    box-shadow: 10px 0 50px rgba(0,0,0,.18);
+}
+
+.edubot-mobile-drawer::backdrop {
+    background: rgba(15,23,42,.65);
+}
+
+.mobile-drawer-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+}
+
+.mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid var(--theme-border);
+}
+
+.mobile-drawer-logo {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
+    font-size: 24px;
+}
+
+.mobile-drawer-brand {
+    flex: 1;
+}
+
+.mobile-drawer-brand strong {
+    display: block;
+    color: var(--theme-text);
+    font-size: 21px;
+}
+
+.mobile-drawer-brand small {
+    color: var(--theme-muted);
+    font-size: 11px;
+}
+
+.mobile-drawer-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+    font-size: 24px;
+}
+
+.mobile-drawer-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 15px;
+}
+
+.mobile-drawer-section {
+    margin: 14px 8px 10px;
+    color: var(--theme-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--theme-text);
+    text-align: left;
+    font-size: 14px;
+}
+
+.mobile-drawer-link:hover,
+.mobile-drawer-link.active {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent-text);
+}
+
+.mobile-drawer-link span:nth-child(2) {
+    flex: 1;
+}
+
+.mobile-drawer-link:disabled {
+    opacity: .55;
+}
+
+.mobile-drawer-link small {
+    color: var(--theme-muted);
+    font-size: 10px;
+}
+
+.mobile-drawer-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--theme-border);
+    color: var(--theme-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   READING MODE
+   ========================================== */
+
+.mobile-reading-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0 0 15px;
+}
+
+.reading-mode-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reading-mode-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+body.edubot-reading-mode .app-sidebar,
+body.edubot-reading-mode .app-header,
+body.edubot-reading-mode .app-footer,
+body.edubot-reading-mode .mobile-navigation,
+body.edubot-reading-mode .edubot-mobile-nav,
+body.edubot-reading-mode .edubot-back-top {
+    display: none !important;
+}
+
+body.edubot-reading-mode .app-main {
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 850px !important;
+    padding: 24px !important;
+}
+
+body.edubot-reading-mode .app-layout,
+body.edubot-reading-mode .app-shell {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    padding: 0 !important;
+}
+
+body.edubot-reading-mode .lesson-explanation,
+body.edubot-reading-mode .example-box {
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   BACK TO TOP
+   ========================================== */
+
+.edubot-back-top {
+    position: fixed;
+    right: max(22px, var(--safe-right));
+    bottom: 25px;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--theme-border);
+    border-radius: 14px;
+    background: var(--theme-surface);
+    color: var(--theme-accent-text);
+    box-shadow: var(--theme-shadow);
+}
+
+.edubot-back-top[hidden] {
+    display: none !important;
+}
+
+.edubot-back-top svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* ==========================================
+   TABLET AND MOBILE LAYOUT
+   ========================================== */
+
+@media (max-width: 1023px) {
+
+    body:not(.edubot-reading-mode) .app-sidebar {
+        display: none !important;
+    }
+
+    .app-layout,
+    .app-shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .app-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-bottom: calc(
+            var(--mobile-nav-height) +
+            var(--safe-bottom) + 25px
+        ) !important;
+    }
+
+    .app-header {
+        padding-left: max(12px, var(--safe-left));
+        padding-right: max(12px, var(--safe-right));
+    }
+
+    .edubot-mobile-menu {
+        display: inline-flex;
+    }
+
+    /* Hide old mobile navigation to avoid duplicates. */
+
+    body.edubot-mobile-ready .mobile-navigation {
+        display: none !important;
+    }
+
+    .edubot-mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        gap: 4px;
+        min-height: var(--mobile-nav-height);
+        padding: 7px 8px;
+        padding-bottom: calc(7px + var(--safe-bottom));
+        padding-left: max(8px, var(--safe-left));
+        padding-right: max(8px, var(--safe-right));
+        background: var(--theme-surface);
+        border-top: 1px solid var(--theme-border);
+        box-shadow: 0 -4px 20px rgba(0,0,0,.05);
+    }
+
+    .edubot-back-top {
+        bottom: calc(
+            var(--mobile-nav-height) +
+            var(--safe-bottom) + 18px
+        );
+    }
+
+    .app-footer {
+        padding-bottom: calc(
+            var(--mobile-nav-height) +
+            var(--safe-bottom) + 10px
+        );
+    }
+
+    .app-main button:not(.settings-switch),
+    .app-main .btn-primary,
+    .app-main .btn-secondary {
+        min-height: var(--mobile-touch-size);
+    }
+
+    .app-main input,
+    .app-main select,
+    .app-main textarea {
+        font-size: 16px;
+    }
+
+    .app-main .quiz-option {
+        min-height: 56px;
+    }
+
+    .app-main .topic-card {
+        min-height: 68px;
+    }
+
+    .theme-toggle,
+    .universal-search-trigger {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+   ========================================== */
+
+@media (max-width: 767px) {
+
+    .app-main {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .app-header {
+        gap: 7px;
+    }
+
+    .app-header .offline-status,
+    .app-header .search-shortcut,
+    .app-header .search-trigger-label {
+        display: none;
+    }
+
+    .app-brand {
+        min-width: 0;
+    }
+
+    .app-brand h1 {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    .app-brand p,
+    .app-brand small {
+        display: none;
+    }
+
+    .app-logo {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .profile-avatar {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+    }
+
+    .app-main .hero,
+    .app-main .lesson-header,
+    .resume-card {
+        padding: 23px 19px;
+        border-radius: 15px;
+    }
+
+    .app-main .hero h2,
+    .app-main .lesson-header h2 {
+        font-size: clamp(22px, 5vw, 30px);
+        line-height: 1.3;
+    }
+
+    .app-main .section,
+    .personal-panel,
+    .settings-panel {
+        padding: 17px;
+        border-radius: 14px;
+    }
+
+    .app-main .subject-grid,
+    .app-main .level-grid,
+    .dashboard-stats,
+    .personal-stats,
+    .overview-grid,
+    .quick-actions-grid {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+        gap: 10px;
+    }
+
+    .app-main .subject-card,
+    .app-main .level-card,
+    .quick-action-card,
+    .personal-stat,
+    .overview-card {
+        min-width: 0;
+        padding: 14px 10px;
+    }
+
+    .app-main .lesson-card,
+    .app-main .quiz-card,
+    .app-main .result-card,
+    .app-main .completion-card {
+        padding: 20px 16px;
+        border-radius: 14px;
+        min-height: 0;
+    }
+
+    .app-main .lesson-explanation,
+    .app-main .example-box {
+        line-height: 1.8;
+    }
+
+    .app-main .lesson-actions,
+    .app-main .completion-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .app-main .lesson-actions > button,
+    .app-main .completion-actions > button {
+        flex: 1 1 130px;
+        min-height: 48px;
+    }
+
+    .app-main .quiz-option {
+        padding: 13px 11px;
+        gap: 10px;
+    }
+
+    .app-main .option-text {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .app-main .quiz-next {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .personal-greeting {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .personal-greeting h2 {
+        line-height: 1.35;
+    }
+
+    .settings-row {
+        gap: 12px;
+    }
+
+    .settings-switch {
+        position: relative;
+    }
+
+    .settings-switch::before {
+        content: "";
+        position: absolute;
+        inset: -9px 0;
+    }
+
+    .universal-search-dialog {
+        width: calc(100% - 16px);
+        max-height: 90dvh;
+    }
+
+    .search-dialog-inner {
+        max-height: 90dvh;
+    }
+
+    .search-filter,
+    .search-suggestion {
+        min-height: 44px;
+    }
+
+    .search-control-btn {
+        min-width: 36px;
+        min-height: 44px;
+    }
+
+    #universal-search-input {
+        font-size: 16px;
+    }
+
+    body.edubot-reading-mode .app-main {
+        padding: 15px !important;
+    }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL SCREENS
+   ========================================== */
+
+@media (max-width: 380px) {
+
+    .app-main {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .app-header {
+        gap: 4px;
+    }
+
+    .app-header .app-logo {
+        display: none;
+    }
+
+    .app-brand h1 {
+        font-size: 18px;
+    }
+
+    .app-main .section,
+    .settings-panel {
+        padding: 13px;
+    }
+
+    .mobile-nav-label {
+        font-size: 9px;
+    }
+
+    .mobile-nav-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .app-main .lesson-actions > button {
+        flex-basis: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   LANDSCAPE MOBILE
+   ========================================== */
+
+@media (max-width: 1023px)
+and (max-height: 480px)
+and (orientation: landscape) {
+
+    :root {
+        --mobile-nav-height: 54px;
+    }
+
+    .edubot-mobile-nav button {
+        min-height: 40px;
+        flex-direction: row;
+        gap: 7px;
+    }
+
+    .mobile-nav-icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .mobile-nav-label {
+        font-size: 10px;
+    }
+
+    .universal-search-dialog,
+    .search-dialog-inner {
+        max-height: 95dvh;
+    }
+
+    .search-input-wrapper {
+        padding: 10px 14px;
+    }
+
+    .search-filters {
+        padding: 8px 14px;
+    }
+
+    .search-dialog-footer {
+        display: none;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .edubot-mobile-nav *,
+    .edubot-mobile-drawer *,
+    .reading-mode-button {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ==========================================
+   PRINT FRIENDLY LEARNING PAGES
+   ========================================== */
+
+@media print {
+
+    .app-header,
+    .app-sidebar,
+    .app-footer,
+    .edubot-mobile-nav,
+    .edubot-back-top,
+    .mobile-reading-toolbar,
+    .lesson-actions,
+    .completion-actions,
+    .back-button,
+    dialog {
+        display: none !important;
+    }
+
+    .app-main {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .lesson-card,
+    .example-box,
+    .lesson-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+    }
+
+    .lesson-card *,
+    .example-box *,
+    .lesson-header * {
+        color: #000000 !important;
+    }
+
+}
+
+/* PHASE 2.7 - WORKSPACE RESPONSIVE FIX */
+
+@media (max-width: 1023px) {
+
+    .app-workspace {
+        margin-left: 0 !important;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .app-main {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+body.edubot-reading-mode .app-workspace {
+    margin-left: 0 !important;
+    padding-top: 0 !important;
+    width: 100%;
+}
+
+@media print {
+
+    .app-workspace {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+}

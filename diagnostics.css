@@ -1,0 +1,272 @@
+/* ==========================================
+   EDUBOT 2.0 - SYSTEM DIAGNOSTICS
+   ========================================== */
+
+.diagnostics-dialog {
+    width: min(820px, calc(100% - 24px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 0;
+    margin: auto;
+    border: 1px solid var(--theme-border);
+    border-radius: 18px;
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    overflow: hidden;
+}
+
+.diagnostics-dialog::backdrop {
+    background: rgba(15, 23, 42, .65);
+}
+
+.diagnostics-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    max-height: 90dvh;
+}
+
+.diagnostics-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border-bottom: 1px solid var(--theme-border);
+}
+
+.diagnostics-logo {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--theme-accent-soft);
+    font-size: 25px;
+}
+
+.diagnostics-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.diagnostics-heading h2 {
+    font-size: 20px;
+    margin: 0 0 5px;
+}
+
+.diagnostics-heading p {
+    font-size: 12px;
+    color: var(--theme-muted);
+    margin: 0;
+}
+
+.diagnostics-close {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--theme-border);
+    border-radius: 10px;
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.diagnostics-body {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.diagnostics-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.diagnostics-stat {
+    padding: 16px 8px;
+    border: 1px solid var(--theme-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.diagnostics-stat strong {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.diagnostics-stat small {
+    color: var(--theme-muted);
+    font-size: 12px;
+}
+
+.diagnostics-pass {
+    color: #16a34a;
+}
+
+.diagnostics-warning {
+    color: #d97706;
+}
+
+.diagnostics-fail {
+    color: #dc2626;
+}
+
+.diagnostics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.diagnostics-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--theme-border);
+    border-radius: 11px;
+    background: var(--theme-surface-alt);
+}
+
+.diagnostics-item-icon {
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.diagnostics-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.diagnostics-item-info strong {
+    display: block;
+    font-size: 14px;
+    color: var(--theme-text);
+    margin-bottom: 5px;
+}
+
+.diagnostics-item-info p {
+    color: var(--theme-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.diagnostics-status {
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.diagnostics-empty {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.diagnostics-empty p {
+    color: var(--theme-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.diagnostics-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--theme-border);
+}
+
+.diagnostics-footer button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.diagnostics-run {
+    flex: 1;
+    border: 1px solid var(--theme-accent);
+    background: var(--theme-accent);
+    color: var(--theme-on-accent, #ffffff);
+}
+
+.diagnostics-secondary {
+    border: 1px solid var(--theme-border);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+}
+
+.diagnostics-secondary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.diagnostics-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--theme-border);
+    border-radius: 9px;
+    background: var(--theme-surface);
+    color: var(--theme-muted);
+    font-size: 12px;
+}
+
+.diagnostics-settings-panel {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--theme-border);
+    border-radius: 14px;
+    background: var(--theme-surface);
+}
+
+.diagnostics-settings-panel h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.diagnostics-settings-panel p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--theme-muted);
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+
+    .diagnostics-header,
+    .diagnostics-body,
+    .diagnostics-footer {
+        padding: 14px;
+    }
+
+    .diagnostics-heading h2 {
+        font-size: 17px;
+    }
+
+    .diagnostics-item {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .diagnostics-item-info strong {
+        font-size: 13px;
+    }
+
+    .diagnostics-stat strong {
+        font-size: 22px;
+    }
+
+    .diagnostics-footer button {
+        flex: 1 1 120px;
+    }
+
+}
